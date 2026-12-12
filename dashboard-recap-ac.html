@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Dashboard Recap AC</title>
+<style>
+:root{
+  --bg:#f4f5f7; --card:#ffffff; --ink:#16181d; --muted:#5b6270; --line:#e4e6eb;
+  --red:#d71920; --red-dark:#a30f16; --yellow:#ffc72c;
+  --septiani:#d71920; --oki:#2563eb; --roga:#059669; --gab:#7c3aed;
+  --good:#067647; --good-bg:#e6f4ec; --bad:#b42318; --bad-bg:#fdecea;
+  --warn-bg:#fff4d6; --warn-ink:#7a5200; --chip:#eef0f4;
+  --shadow:0 1px 3px rgba(16,18,29,.07),0 6px 20px rgba(16,18,29,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1016;--card:#171a23;--ink:#f2f3f7;--muted:#a6adbb;--line:#272c3a;
+  --good:#4ade80;--good-bg:#123524;--bad:#f87171;--bad-bg:#3a1a18;
+  --warn-bg:#3a2f10;--warn-ink:#ffd97a;--chip:#222735;
+  --shadow:0 1px 3px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 24px)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 14px}
+button{font:inherit;cursor:pointer;min-height:40px}
+
+/* Header */
+header{background:linear-gradient(115deg,var(--red-dark) 0%,var(--red) 62%,#e8452c 100%);
+  color:#fff;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-150px;top:-110px;width:260px;height:260px;
+  border-radius:50%;background:var(--yellow);opacity:.92}
+@media(min-width:760px){header::after{right:-60px}}
+header .wrap{position:relative;z-index:1;padding-top:22px;padding-bottom:20px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+h1{margin:4px 0 4px;font-size:clamp(26px,6vw,38px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
+.sub{margin:0;font-size:14.5px;opacity:.95;max-width:34em}
+.datechip{display:inline-block;margin-top:12px;background:rgba(0,0,0,.28);color:#fff;
+  padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+
+/* Alert */
+.alert{margin-top:16px;background:var(--warn-bg);color:var(--warn-ink);
+  border:1px solid color-mix(in srgb,var(--warn-ink) 35%,transparent);
+  border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.5}
+.alert b{display:block;font-size:14.5px;margin-bottom:2px}
+
+section{margin-top:26px}
+h2{font-size:19px;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+.lede{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+
+/* KPI cards */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr);gap:14px}}
+.kpi{padding:16px 15px 14px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.kpi .name{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.kpi .big{font-size:40px;font-weight:800;line-height:1.05;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.kpi .big small{font-size:15px;color:var(--muted);font-weight:600}
+.kpi .lbl{font-size:12.5px;color:var(--muted);margin-top:2px}
+.kpi .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;
+  padding:4px 9px;border-radius:999px;background:var(--chip);color:var(--ink);font-variant-numeric:tabular-nums}
+.pill.up{background:var(--good-bg);color:var(--good)}
+.pill.down{background:var(--bad-bg);color:var(--bad)}
+.pill.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.kpi .note{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.45}
+
+/* Chart */
+.chartcard{padding:16px 12px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;padding:0 6px 8px}
+.legend button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.legend .dot{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+.legend button[aria-pressed="false"]{opacity:.38}
+.chartbox{position:relative}
+svg.chart{width:100%;height:auto;display:block}
+.tooltip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);
+  font-size:13px;font-weight:600;padding:7px 10px;border-radius:9px;transform:translate(-50%,-130%);
+  white-space:nowrap;opacity:0;transition:opacity .12s;z-index:2}
+.tooltip.show{opacity:1}
+.chartfoot{padding:6px 8px 8px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* Tables */
+.tblcard{overflow:hidden}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;text-align:right;font-size:14px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;background:color-mix(in srgb,var(--chip) 55%,transparent)}
+th:first-child,td:first-child{text-align:left;padding-left:14px}
+td:last-child,th:last-child{padding-right:14px}
+tbody tr:last-child td{border-bottom:none}
+td.m{font-weight:700}
+.best{font-weight:800}
+.novcol{color:var(--warn-ink);font-weight:700}
+tr.ytd td{background:color-mix(in srgb,var(--chip) 65%,transparent);font-weight:800;border-top:2px solid var(--line)}
+.hdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+
+/* Tabs */
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:12px;font-size:14px;font-weight:800;padding:9px 2px}
+.tabs button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+
+/* Sub indicator */
+.subname{font-weight:600;font-size:13.5px;line-height:1.35}
+.grp{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.bar{height:6px;border-radius:3px;background:var(--chip);margin-top:5px;overflow:hidden;min-width:56px}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--c)}
+.zero{color:var(--bad);font-weight:800}
+.full{color:var(--good);font-weight:800}
+
+/* Actuals */
+.actuals{display:grid;gap:10px}
+@media(min-width:760px){.actuals{grid-template-columns:1fr 1fr;gap:14px}}
+.act{padding:15px 16px}
+.act .t{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.act .v{font-size:clamp(19px,5.2vw,24px);font-weight:800;margin:5px 0 2px;font-variant-numeric:tabular-nums;word-break:break-word}
+.act .v.neg{color:var(--bad)}
+.act .d{font-size:13px;color:var(--muted);line-height:1.55;font-variant-numeric:tabular-nums}
+.act .d b{color:var(--ink)}
+.ach{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px}
+.ach.ok{background:var(--good-bg);color:var(--good)}
+.ach.no{background:var(--bad-bg);color:var(--bad)}
+
+.phase{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.phase span{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;background:var(--card)}
+.phase b{display:block;font-size:13.5px}
+.phase .hist b{color:var(--muted)} .phase .proj b{color:var(--red)}
+@media(prefers-color-scheme:dark){.phase .proj b{color:#f87171}}
+tr.grouprow td{background:var(--chip);font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding-left:14px}
+tr.grouprow.proj td{background:var(--bad-bg);color:var(--bad)}
+.ba th,.ba td{padding:9px 5px;font-size:13.5px}
+.ba th{font-size:11px}
+.ba th:first-child,.ba td:first-child{padding-left:10px}
+.ba td:last-child,.ba th:last-child{padding-right:10px}
+.delta{font-weight:800}.delta.up{color:var(--good)}.delta.down{color:var(--bad)}
+footer{margin-top:30px;color:var(--muted);font-size:13px;line-height:1.65}
+footer .card{padding:16px}
+footer b{color:var(--ink)}
+footer ul{margin:8px 0 0;padding-left:18px}
+footer li{margin:5px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">WZ01 Medan · Area Project</div>
+    <h1>Dashboard Recap AC</h1>
+    <p class="sub">Poin dashboard per bulan &amp; Year To Date — Septiani, Oki, Roga, dan 3 AC gabungan. Format sama Dashboard SAPA/OPEX/Net Profit: History s.d. September, Project setelahnya.</p>
+    <span class="datechip">Data per 12 Desember 2026 · History Jan–Sep · Project Okt–Nov 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="alert" role="note">
+    <b>November masih SEMENTARA — jangan dibandingkan dulu</b>
+    Poin November (Septiani 60 · Oki 62 · Roga 78) dari foto 1 Des 2026; beberapa sub indikator belum terbit dan tercatat 0.
+    Perbandingan Before vs After yang adil saat ini: <b style="display:inline">History YTD Jan–Sep vs Oktober final</b>; November ditampilkan terpisah sebagai sementara dan tidak dirata-rata ke After.
+  </div>
+
+  <div class="phase" aria-label="Pembagian periode">
+    <span class="hist"><b>History Project · Jan–Sep 2026</b>9 bulan sebelum project, angka terkunci.</span>
+    <span class="proj"><b>After Project · Okt–Nov 2026</b>Oktober final, November masih sementara.</span>
+  </div>
+
+  <section aria-labelledby="h-ba">
+    <h2 id="h-ba">Before vs After Project</h2>
+    <p class="lede">Before = YTD History Jan–Sep. After yang sebanding = Oktober final. November sementara berdiri sendiri, belum masuk rata-rata After.</p>
+    <div class="card tblcard"><table class="ba" id="baTable"></table></div>
+  </section>
+
+  <section aria-labelledby="h-ytd">
+    <h2 id="h-ytd">Ringkasan YTD Jan–Okt</h2>
+    <p class="lede">Total nilai dashboard dari 100. YTD = rata-rata poin bulanan History Jan–Sep ditambah Oktober final.</p>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section aria-labelledby="h-chart">
+    <h2 id="h-chart">History Jan–Sep → Project Okt</h2>
+    <p class="lede">Area kanan garis putus-putus adalah masa project (Oktober final). Ketuk nama AC untuk menyembunyikan/menampilkan garisnya, ketuk titik untuk melihat poinnya.</p>
+    <div class="card chartcard">
+      <div class="legend" id="legend"></div>
+      <div class="chartbox">
+        <div class="tooltip" id="tooltip"></div>
+        <svg class="chart" id="chart" viewBox="0 0 720 340" role="img" aria-label="Grafik garis poin dashboard Januari sampai Oktober untuk Septiani, Oki, Roga, dan gabungan"></svg>
+      </div>
+      <p class="chartfoot">Oktober: Septiani melonjak ke <b>98</b> dan Oki ke <b>95</b>, Roga turun ke <b>74</b> (SAPA &amp; Product Loss 0).
+      Titik terendah tahun ini: Oki Januari 42, Septiani Juni 48.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tbl">
+    <h2 id="h-tbl">Poin per bulan — History &amp; After</h2>
+    <p class="lede">Januari–September = History Project, Oktober–November = After Project. Angka tebal = tertinggi di bulan itu. November sementara, belum sebanding.</p>
+    <div class="card tblcard"><table id="monthTable"></table></div>
+  </section>
+
+  <section aria-labelledby="h-detail">
+    <h2 id="h-detail">Detail per AC</h2>
+    <p class="lede">Sub indikator dengan kolom History Jan–Sep, After Oktober final, YTD Jan–Okt, dan November sementara terpisah — lalu data aktual di balik poinnya.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="detail"></div>
+  </section>
+
+  <footer>
+    <div class="card">
+      <b>Catatan metode &amp; sumber</b>
+      <ul>
+        <li>Sumber: <b>Dashboard-Recap-AC-PerBulan-YTD-2026.xlsx</b> (sheet RESUME, SEPTIANI, OKI, ROGA, 3AC_GABUNGAN, DATA_*), sesuai arahan Ibu Stefani Sekar di mentoring MDP AM.</li>
+        <li><b>3 AC gabungan = rata-rata sederhana</b> Septiani + Oki + Roga, <b>bukan nilai AM resmi HO</b> (nilai AM mencakup seluruh AC AM Andi Rusli).</li>
+        <li>Poin Jan–Sep &amp; Okt dari DASHBOARD YTD AREA PROJECT di Drive. November final belum terbit di Drive per 12 Des 2026 — poin Nov dari foto KESIMPULAN NILAI DASHBOARD AC PROJECT 1 Des 2026.</li>
+        <li>Data aktual keuangan: IKT project Jan–Okt (November IKT final belum ada), feebase final Jan–Nov (Okt–Nov ETRANS). Angka rupiah penuh. “–” berarti data tidak ada, bukan nol.</li>
+        <li>Periode sama dengan Dashboard SAPA/OPEX/Net Profit: <b>History Project Jan–Sep 2026</b> (terkunci), <b>After Project Okt–Nov 2026</b>. November sementara tidak dirata-rata ke After sampai final terbit.</li>
+        <li>SAPA toko project saja: Septiani W015/W042/W561, Oki W562, Roga W785 — bukan seluruh toko AC.</li>
+      </ul>
+    </div>
+  </footer>
+</main>
+
+<script>
+var MONTHS=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agt","Sep","Okt"];
+var ACS=[
+ {id:"septiani",name:"Septiani",color:"var(--septiani)",hex:"#d71920",
+  months:[74,64,68,70,93,48,85,90,93,98],nov:60,ytdSep:76.11,ytdOkt:78.30},
+ {id:"oki",name:"Oki",color:"var(--oki)",hex:"#2563eb",
+  months:[42,69,53,65,80,63,89,70,88,95],nov:62,ytdSep:68.78,ytdOkt:71.40},
+ {id:"roga",name:"Roga",color:"var(--roga)",hex:"#059669",
+  months:[57,67,70,76,80,71,80,89,93,74],nov:78,ytdSep:75.89,ytdOkt:75.70},
+ {id:"gabungan",name:"3 AC Gabungan",color:"var(--gab)",hex:"#7c3aed",dash:true,
+  months:[57.67,66.67,63.67,70.33,84.33,60.67,84.67,83,91.33,89],nov:66.67,ytdSep:73.59,ytdOkt:75.13}
+];
+function fmt(n,d){return n.toLocaleString("id-ID",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+function rp(n){return (n<0?"−Rp":"Rp")+fmt(Math.abs(n));}
+function signed(n,d){return (n>0?"+":n<0?"−":"")+fmt(Math.abs(n),d);}
+
+/* Before vs After table */
+(function(){
+  var head='<thead><tr><th>AC</th><th>Before<br>History Jan–Sep</th><th>After<br>Okt final</th><th>Selisih<br>Okt vs History</th><th>Nov*<br>sementara</th><th>YTD<br>Jan–Okt</th></tr></thead>';
+  var rows=ACS.map(function(a){
+    var okt=a.months[9], d=okt-a.ytdSep;
+    return '<tr><td class="m"><span class="hdot" style="background:'+a.hex+'"></span>'+a.name+'</td>'
+      +'<td>'+fmt(a.ytdSep,2)+'</td><td><b>'+fmt(okt,okt%1?2:0)+'</b></td>'
+      +'<td class="delta '+(d>=0?"up":"down")+'">'+signed(d,2)+'</td>'
+      +'<td class="novcol">'+fmt(a.nov,a.nov%1?2:0)+'</td><td>'+fmt(a.ytdOkt,2)+'</td></tr>';
+  }).join("");
+  document.getElementById("baTable").innerHTML=head+"<tbody>"+rows+"</tbody>";
+})();
+
+/* KPI cards */
+document.getElementById("kpis").innerHTML=ACS.map(function(a){
+  var d=a.ytdOkt-a.ytdSep, okt=a.months[9];
+  var note=a.id==="gabungan"?"Rata-rata sederhana 3 AC, bukan nilai AM resmi HO."
+    :a.id==="septiani"?"Tertinggi di Oktober (98), YTD ikut naik."
+    :a.id==="oki"?"Kenaikan YTD terbesar, dari titik awal terendah."
+    :"Oktober turun ke 74, YTD nyaris datar.";
+  return '<article class="card kpi" style="--c:'+a.color+'">'
+    +'<div class="name">'+a.name+'</div>'
+    +'<div class="big">'+fmt(a.ytdOkt,2)+'<small> /100</small></div>'
+    +'<div class="lbl">YTD Jan–Okt (History + Okt final)</div>'
+    +'<div class="row"><span class="pill '+(d>=0?"up":"down")+'">'+signed(d,2)+' vs History Jan–Sep ('+fmt(a.ytdSep,2)+')</span></div>'
+    +'<div class="row"><span class="pill">After Okt final '+fmt(okt,okt%1?2:0)+'</span>'
+    +'<span class="pill warn">Nov* '+fmt(a.nov,a.nov%1?2:0)+' sementara</span></div>'
+    +'<p class="note">'+note+'</p></article>';
+}).join("");
+
+/* Chart */
+var visible={septiani:true,oki:true,roga:true,gabungan:true};
+var legend=document.getElementById("legend");
+legend.innerHTML=ACS.map(function(a){
+  return '<button type="button" data-ac="'+a.id+'" aria-pressed="true" style="--c:'+a.hex+'"><span class="dot"></span>'+a.name+'</button>';
+}).join("");
+legend.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b)return;
+  var id=b.getAttribute("data-ac");
+  visible[id]=!visible[id];
+  b.setAttribute("aria-pressed",visible[id]);
+  drawChart();
+});
+function drawChart(){
+  var W=720,H=340,pl=42,pr=18,pt=18,pb=38,ymin=35,ymax=102;
+  var iw=W-pl-pr, ih=H-pt-pb;
+  function X(i){return pl+iw*i/9;}
+  function Y(v){return pt+ih*(ymax-v)/(ymax-ymin);}
+  var s="";
+  [40,60,80,100].forEach(function(g){
+    s+='<line x1="'+pl+'" y1="'+Y(g)+'" x2="'+(W-pr)+'" y2="'+Y(g)+'" stroke="var(--line)" stroke-width="1"/>'
+      +'<text x="'+(pl-8)+'" y="'+(Y(g)+4)+'" text-anchor="end" font-size="13" fill="var(--muted)">'+g+'</text>';
+  });
+  var divX=(X(8)+X(9))/2;
+  s+='<rect x="'+divX+'" y="'+pt+'" width="'+(W-pr-divX)+'" height="'+ih+'" fill="var(--bad-bg)" opacity="0.55"/>'
+    +'<line x1="'+divX+'" y1="'+pt+'" x2="'+divX+'" y2="'+(pt+ih)+'" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/>'
+    +'<text x="'+(pl+4)+'" y="'+(pt+14)+'" font-size="12" font-weight="800" fill="var(--muted)">HISTORY JAN–SEP</text>'
+    +'<text x="'+(W-pr-4)+'" y="'+(pt+14)+'" text-anchor="end" font-size="12" font-weight="800" fill="var(--bad)">PROJECT</text>';
+  MONTHS.forEach(function(m,i){
+    s+='<text x="'+X(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--muted)">'+m+'</text>';
+  });
+  ACS.forEach(function(a){
+    if(!visible[a.id])return;
+    var pts=a.months.map(function(v,i){return X(i)+","+Y(v);}).join(" ");
+    s+='<polyline points="'+pts+'" fill="none" stroke="'+a.hex+'" stroke-width="'+(a.dash?2.5:3.5)+'"'
+      +(a.dash?' stroke-dasharray="7 5"':'')+' stroke-linejoin="round" stroke-linecap="round"/>';
+    a.months.forEach(function(v,i){
+      s+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="5" fill="'+a.hex+'" stroke="var(--card)" stroke-width="2" '
+        +'data-tip="'+a.name+' · '+MONTHS[i]+' 2026 · '+fmt(v,v%1?2:0)+' poin" style="cursor:pointer"/>'
+        +'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="16" fill="transparent" '
+        +'data-tip="'+a.name+' · '+MONTHS[i]+' 2026 · '+fmt(v,v%1?2:0)+' poin" style="cursor:pointer"/>';
+    });
+    var lv=a.months[9];
+    s+='<text x="'+(X(9)-4)+'" y="'+(Y(lv)-12)+'" text-anchor="end" font-size="15" font-weight="800" fill="'+a.hex+'">'+fmt(lv,lv%1?2:0)+'</text>';
+  });
+  document.getElementById("chart").innerHTML=s;
+}
+drawChart();
+var tooltip=document.getElementById("tooltip");
+document.getElementById("chart").addEventListener("click",function(e){
+  var t=e.target.getAttribute&&e.target.getAttribute("data-tip");
+  if(!t){tooltip.classList.remove("show");return;}
+  var box=e.currentTarget.parentElement.getBoundingClientRect();
+  tooltip.textContent=t;
+  tooltip.style.left=(e.clientX-box.left)+"px";
+  tooltip.style.top=(e.clientY-box.top)+"px";
+  tooltip.classList.add("show");
+  clearTimeout(tooltip._h);
+  tooltip._h=setTimeout(function(){tooltip.classList.remove("show");},2600);
+});
+
+/* Month table */
+(function(){
+  var head='<thead><tr><th>Bulan</th>'+ACS.map(function(a){
+    return '<th><span class="hdot" style="background:'+a.hex+'"></span>'+a.name.replace("3 AC ","")+'</th>';
+  }).join("")+'</tr></thead>';
+  function monthRow(i,label){
+    var vals=ACS.slice(0,3).map(function(a){return a.months[i];});
+    var best=Math.max.apply(null,vals);
+    return '<tr><td class="m">'+label+'</td>'+ACS.map(function(a){
+      var v=a.months[i], cls=(a.id!=="gabungan"&&v===best)?' class="best"':"";
+      return '<td'+cls+'>'+fmt(v,v%1?2:0)+'</td>';
+    }).join("")+'</tr>';
+  }
+  var rows='<tr class="grouprow"><td colspan="5">History Project · Jan–Sep 2026</td></tr>';
+  rows+=MONTHS.slice(0,9).map(function(m,i){return monthRow(i,m+' 2026');}).join("");
+  rows+='<tr class="ytd"><td>Before · YTD Jan–Sep</td>'+ACS.map(function(a){return '<td>'+fmt(a.ytdSep,2)+'</td>';}).join("")+'</tr>';
+  rows+='<tr class="grouprow proj"><td colspan="5">After Project · Okt–Nov 2026</td></tr>';
+  rows+=monthRow(9,'Okt 2026 · final');
+  rows+='<tr><td class="m novcol">Nov 2026 * sementara</td>'+ACS.map(function(a){
+    return '<td class="novcol">'+fmt(a.nov,a.nov%1?2:0)+'</td>';
+  }).join("")+'</tr>';
+  rows+='<tr class="ytd"><td>YTD Jan–Okt</td>'+ACS.map(function(a){return '<td>'+fmt(a.ytdOkt,2)+'</td>';}).join("")+'</tr>';
+  document.getElementById("monthTable").innerHTML=head+"<tbody>"+rows+"</tbody>";
+})();
+
+/* Sub indicators: [group, name, weight, {ac:[okt, ytdSep, ytdOkt, nov]}] */
+var SUBS=[
+ ["Revenue","Retail Sales (Voucher + Online)",10,{septiani:[10,7.78,8,0],oki:[10,7.78,8,0],roga:[10,10,10,10],gabungan:[10,8.52,8.67,3.33]}],
+ ["Revenue","SPD Same Store",6,{septiani:[6,4.67,4.8,6],oki:[6,3.33,3.6,0],roga:[6,6,6,6],gabungan:[6,4.67,4.8,4]}],
+ ["Revenue","SAPA",5,{septiani:[5,0.56,1,0],oki:[5,4.44,4.5,0],roga:[0,0,0,0],gabungan:[3.33,1.67,1.83,0]}],
+ ["Revenue","Bean Spot",5,{septiani:[5,3.33,3.5,5],oki:[5,2.22,2.5,5],roga:[5,3.33,3.5,5],gabungan:[5,2.96,3.17,5]}],
+ ["Revenue","Penawaran Langsung",4,{septiani:[4,3.11,3.2,0],oki:[4,3.56,3.6,0],roga:[0,2.67,2.4,0],gabungan:[2.67,3.11,3.07,0]}],
+ ["Gross Margin","% Margin",6,{septiani:[6,5.33,5.4,6],oki:[6,6,6,6],roga:[6,6,6,6],gabungan:[6,5.78,5.8,6]}],
+ ["Member","STD",4,{septiani:[4,2.67,2.8,0],oki:[4,2.22,2.4,0],roga:[4,3.11,3.2,0],gabungan:[4,2.67,2.8,0]}],
+ ["Inventory","Max Display",2,{septiani:[2,2,2,2],oki:[2,2,2,2],roga:[2,2,2,2],gabungan:[2,2,2,2]}],
+ ["Inventory","OOS",2,{septiani:[0,0,0,2],oki:[0,0,0,0],roga:[0,0,0,0],gabungan:[0,0,0,0.67]}],
+ ["Inventory","Product Loss",7,{septiani:[7,7,7,0],oki:[7,4.67,4.9,0],roga:[0,3.89,3.5,0],gabungan:[4.67,5.19,5.13,0]}],
+ ["OPEX","OPEX",10,{septiani:[10,7.78,8,10],oki:[10,5.56,6,10],roga:[10,8.89,9,10],gabungan:[10,7.41,7.67,10]}],
+ ["People","AHO",4,{septiani:[4,4,4,4],oki:[4,4,4,4],roga:[4,4,4,4],gabungan:[4,4,4,4]}],
+ ["People","Rencana Perjalanan Online (RPO)",5,{septiani:[5,5,5,5],oki:[5,5,5,5],roga:[5,5,5,5],gabungan:[5,5,5,5]}],
+ ["People","Turn Over Karyawan",3,{septiani:[3,2,2.1,3],oki:[0,1,0.9,3],roga:[0,2.33,2.1,3],gabungan:[1,1.78,1.7,3]}],
+ ["People","Komplain Konsumen",5,{septiani:[5,3.33,3.5,5],oki:[5,3.89,4,5],roga:[0,4.44,4,5],gabungan:[3.33,3.89,3.83,5]}],
+ ["People","LPT",2,{septiani:[2,2,2,2],oki:[2,2,2,2],roga:[2,2,2,2],gabungan:[2,2,2,2]}],
+ ["Net Profit","Store Win The IKT",10,{septiani:[10,10,10,10],oki:[10,10,10,10],roga:[10,10,10,10],gabungan:[10,10,10,10]}],
+ ["Net Profit","Net Profit",10,{septiani:[10,5.56,6,0],oki:[10,1.11,2,10],roga:[10,2.22,3,10],gabungan:[10,2.96,3.67,6.67]}]
+];
+
+/* Actuals YTD Jan–Okt (IKT) + feebase Jan–Nov + SAPA */
+var ACT={
+ septiani:{stores:"W015 / W042 / W561",
+  ns:[55859815151,54302552980],gm:10844461399,gmp:[19.46,19.37],
+  np:[1760872007,1684616524],opex:[9522747725,9493168671],
+  pegawai:5094271618,listrik:1186260770,
+  fee:[640464919,658144842],
+  sapaNov:{otd:95.04,order:6431,late:319,komp:2},
+  sapaYtd:{otd:84.44,order:68987,late:10944,komp:13}},
+ oki:{stores:"W562",
+  ns:[45778933592,45278034695],gm:9336091691,gmp:[20.43,20.22],
+  np:[-431015161,-188173381],opex:[10136390951,9999619046],
+  pegawai:4881774985,listrik:1144163164,
+  fee:[533045313,553997532],
+  sapaNov:{otd:98.52,order:1822,late:27,komp:0},
+  sapaYtd:{otd:98.35,order:20475,late:336,komp:0}},
+ roga:{stores:"W785",
+  ns:[40140701156,39358700727],gm:8400462792,gmp:[20.96,20.78],
+  np:[-387039668,-151581791],opex:[9415509483,9000185321],
+  pegawai:4808036689,listrik:991755328,
+  fee:[543651617,579831630],
+  sapaNov:{otd:91.07,order:12380,late:1105,komp:6},
+  sapaYtd:{otd:75.82,order:102288,late:25724,komp:50}}
+};
+
+var tabs=document.getElementById("tabs");
+tabs.innerHTML=ACS.map(function(a,i){
+  return '<button type="button" role="tab" data-ac="'+a.id+'" aria-selected="'+(i===0)+'" style="--c:'+a.hex+'">'
+    +a.name.replace("3 AC ","")+'</button>';
+}).join("");
+tabs.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b)return;
+  Array.prototype.forEach.call(tabs.children,function(x){x.setAttribute("aria-selected",x===b);});
+  renderDetail(b.getAttribute("data-ac"));
+});
+
+function achPill(act,tgt,invert){
+  if(!tgt)return "";
+  var pct=act/tgt*100, ok=invert?act<=tgt:act>=tgt;
+  return '<span class="ach '+(ok?"ok":"no")+'">'+(invert?fmt(pct,2)+'% dari target':'Achieve '+fmt(pct,2)+'%')+'</span>';
+}
+function actCard(t,v,neg,d,pill){
+  return '<article class="card act"><div class="t">'+t+'</div>'
+    +'<div class="v'+(neg?" neg":"")+'">'+v+'</div><div class="d">'+d+'</div>'+(pill||"")+'</article>';
+}
+
+function renderDetail(id){
+  var a=ACS.filter(function(x){return x.id===id;})[0];
+  var html='<h3 style="margin:6px 0 4px;font-size:17px">'+a.name+' — poin per sub indikator</h3>'
+    +'<p class="lede">Bar = YTD Jan–Okt dibanding bobot penuh. Hijau = poin penuh di Oktober final, merah = 0. November sementara terpisah di kolom terakhir.</p>'
+    +'<div class="card tblcard"><table><thead><tr><th>Sub indikator</th><th>Bobot</th><th>History<br>Jan–Sep</th><th>After<br>Okt final</th><th>YTD<br>Jan–Okt</th><th>Nov*<br>sementara</th></tr></thead><tbody>';
+  SUBS.forEach(function(s){
+    var v=s[3][id], w=s[2];
+    var oktCls=v[0]===0?"zero":(v[0]>=w?"full":"");
+    html+='<tr><td><div class="grp">'+s[0]+'</div><div class="subname">'+s[1]+'</div>'
+      +'<div class="bar" style="--c:'+a.hex+'"><i style="width:'+Math.min(100,v[2]/w*100)+'%"></i></div></td>'
+      +'<td>'+w+'</td><td>'+fmt(v[1],2)+'</td>'
+      +'<td class="'+oktCls+'">'+fmt(v[0],v[0]%1?2:0)+'</td><td><b>'+fmt(v[2],2)+'</b></td>'
+      +'<td class="novcol">'+fmt(v[3],v[3]%1?2:0)+'</td></tr>';
+  });
+  html+='<tr class="ytd"><td>Total nilai dashboard</td><td>100</td><td>'+fmt(a.ytdSep,2)+'</td>'
+    +'<td>'+fmt(a.months[9],a.months[9]%1?2:0)+'</td><td>'+fmt(a.ytdOkt,2)+'</td><td class="novcol">'+fmt(a.nov,a.nov%1?2:0)+'</td></tr>';
+  html+='</tbody></table></div>';
+
+  if(id==="gabungan"){
+    html+='<p class="lede" style="margin-top:14px">Data aktual keuangan &amp; SAPA ditampilkan per AC — ketuk tab Septiani, Oki, atau Roga. '
+      +'Gabungan di sini hanya rata-rata poin, bukan nilai AM resmi HO.</p>';
+  }else{
+    var d=ACT[id];
+    html+='<h3 style="margin:22px 0 4px;font-size:17px">'+a.name+' — data aktual penting</h3>'
+      +'<p class="lede">Keuangan IKT YTD Jan–Okt (History Jan–Sep + Oktober final, belum terpisah per periode di sumber), rupiah penuh. November IKT final belum ada; SAPA November final ditampilkan terpisah di bawah.</p>'
+      +'<div class="actuals">'
+      +actCard("Net Sales · YTD Jan–Okt",rp(d.ns[0]),false,
+          "Target <b>"+rp(d.ns[1])+"</b> · GAP <b>"+rp(d.ns[0]-d.ns[1])+"</b>",achPill(d.ns[0],d.ns[1]))
+      +actCard("Gross Margin · YTD Jan–Okt",rp(d.gm),false,
+          "GM <b>"+fmt(d.gmp[0],2)+"%</b> vs target <b>"+fmt(d.gmp[1],2)+"%</b>")
+      +actCard("Net Profit IKT · YTD Jan–Okt",rp(d.np[0]),d.np[0]<0,
+          "Target <b>"+rp(d.np[1])+"</b> · GAP <b>"+rp(d.np[0]-d.np[1])+"</b>",
+          d.np[0]>=d.np[1]?'<span class="ach ok">Di atas target</span>':'<span class="ach no">Di bawah target</span>')
+      +actCard("Total OPEX IKT · YTD Jan–Okt",rp(d.opex[0]),false,
+          "Target <b>"+rp(d.opex[1])+"</b> · selisih <b>"+rp(d.opex[0]-d.opex[1])+"</b> (lebih kecil lebih baik)",
+          achPill(d.opex[0],d.opex[1],true))
+      +actCard("Biaya Pegawai &amp; Listrik · YTD Jan–Okt",rp(d.pegawai),false,
+          "Biaya pegawai (labour) IKT.<br>Listrik <b>"+rp(d.listrik)+"</b>")
+      +actCard("Feebase final · YTD Jan–Nov",rp(d.fee[0]),false,
+          "Target <b>"+rp(d.fee[1])+"</b> · GAP <b>"+rp(d.fee[0]-d.fee[1])+"</b><br>Jan–Sep IKT, Okt–Nov ETRANS.",
+          achPill(d.fee[0],d.fee[1]))
+      +actCard("SAPA November · toko "+d.stores,fmt(d.sapaNov.otd,2)+"% OTD",false,
+          "Order <b>"+fmt(d.sapaNov.order)+"</b> · late <b>"+fmt(d.sapaNov.late)+"</b> · komplain Opr <b>"+fmt(d.sapaNov.komp)+"</b> kasus")
+      +actCard("SAPA YTD Jan–Nov · toko "+d.stores,fmt(d.sapaYtd.otd,2)+"% OTD",false,
+          "Order <b>"+fmt(d.sapaYtd.order)+"</b> · late <b>"+fmt(d.sapaYtd.late)+"</b> · komplain Opr <b>"+fmt(d.sapaYtd.komp)+"</b> kasus")
+      +'</div>';
+  }
+  document.getElementById("detail").innerHTML=html;
+}
+renderDetail("septiani");
+</script>
+</body>
+</html>
