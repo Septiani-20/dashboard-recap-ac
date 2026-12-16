@@ -154,21 +154,22 @@ footer li{margin:5px 0}
     <div class="eyebrow">WZ01 Medan · Area Project</div>
     <h1>Dashboard Recap AC</h1>
     <p class="sub">Poin dashboard per bulan &amp; Year To Date — Septiani, Oki, Roga, dan 3 AC gabungan. Format sama Dashboard SAPA/OPEX/Net Profit: History s.d. September, Project setelahnya.</p>
-    <span class="datechip">Data per 12 Desember 2026 · History Jan–Sep · Project Okt–Nov 2026</span>
+    <span class="datechip">Data per 16 Desember 2026 · IKT November final masuk · Poin Nov tetap sementara</span>
   </div>
 </header>
 
 <main class="wrap">
 
   <div class="alert" role="note">
-    <b>November masih SEMENTARA — jangan dibandingkan dulu</b>
-    Poin November (Septiani 60 · Oki 62 · Roga 78) dari foto 1 Des 2026; beberapa sub indikator belum terbit dan tercatat 0.
-    Perbandingan Before vs After yang adil saat ini: <b style="display:inline">History YTD Jan–Sep vs Oktober final</b>; November ditampilkan terpisah sebagai sementara dan tidak dirata-rata ke After.
+    <b>IKT November final sudah masuk — poin November tetap SEMENTARA</b>
+    Data keuangan IKT November 2026 (final, proses 16 Des 2026 09.14) kini terisi di bawah dan di detail per AC, termasuk YTD Jan–Nov.
+    Poin dashboard November (Septiani 60 · Oki 62 · Roga 78) <b style="display:inline">tidak diganti dan tidak dihitung ulang dari IKT</b> — masih dari foto 1 Des 2026, beberapa sub indikator belum terbit dan tercatat 0.
+    Perbandingan poin Before vs After yang adil tetap: <b style="display:inline">History YTD Jan–Sep vs Oktober final</b>; poin November tidak dirata-rata ke After sampai poin final resmi terbit.
   </div>
 
   <div class="phase" aria-label="Pembagian periode">
     <span class="hist"><b>History Project · Jan–Sep 2026</b>9 bulan sebelum project, angka terkunci.</span>
-    <span class="proj"><b>After Project · Okt–Nov 2026</b>Oktober final, November masih sementara.</span>
+    <span class="proj"><b>After Project · Okt–Nov 2026</b>Oktober final; November: data IKT final, poin masih sementara.</span>
   </div>
 
   <section aria-labelledby="h-ba">
@@ -177,9 +178,17 @@ footer li{margin:5px 0}
     <div class="card tblcard"><table class="ba" id="baTable"></table></div>
   </section>
 
+  <section aria-labelledby="h-ikt-nov">
+    <h2 id="h-ikt-nov">IKT November 2026 final — data di balik poin</h2>
+    <p class="lede">Actual vs target bulan November saja, rupiah penuh. Scope IKT: Septiani 15 toko, Oki 16 toko, Roga 14 toko termasuk W101 tanpa W785 (dark store).
+    Ini melengkapi data keuangan — poin dashboard November di atas tetap sementara dari foto 1 Des dan tidak dihitung dari angka ini.
+    Detail labour, listrik, dan YTD Jan–Nov ada di tab Detail per AC di bawah.</p>
+    <div class="actuals" id="iktNov"></div>
+  </section>
+
   <section aria-labelledby="h-ytd">
     <h2 id="h-ytd">Ringkasan YTD Jan–Okt</h2>
-    <p class="lede">Total nilai dashboard dari 100. YTD = rata-rata poin bulanan History Jan–Sep ditambah Oktober final.</p>
+    <p class="lede">Total nilai dashboard dari 100. YTD poin = rata-rata poin bulanan History Jan–Sep ditambah Oktober final; poin November sementara belum masuk, walau data IKT November final sudah terisi.</p>
     <div class="kpis" id="kpis"></div>
   </section>
 
@@ -205,7 +214,7 @@ footer li{margin:5px 0}
 
   <section aria-labelledby="h-detail">
     <h2 id="h-detail">Detail per AC</h2>
-    <p class="lede">Sub indikator dengan kolom History Jan–Sep, After Oktober final, YTD Jan–Okt, dan November sementara terpisah — lalu data aktual di balik poinnya.</p>
+    <p class="lede">Sub indikator poin dengan kolom History Jan–Sep, After Oktober final, YTD Jan–Okt, dan November sementara terpisah — lalu data aktual IKT November final dan YTD Jan–Nov di balik poinnya.</p>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div id="detail"></div>
   </section>
@@ -214,11 +223,12 @@ footer li{margin:5px 0}
     <div class="card">
       <b>Catatan metode &amp; sumber</b>
       <ul>
-        <li>Sumber: <b>Dashboard-Recap-AC-PerBulan-YTD-2026.xlsx</b> (sheet RESUME, SEPTIANI, OKI, ROGA, 3AC_GABUNGAN, DATA_*), sesuai arahan Ibu Stefani Sekar di mentoring MDP AM.</li>
+        <li>Sumber: <b>Dashboard-Recap-AC-PerBulan-YTD-2026.xlsx</b> (sheet RESUME, SEPTIANI, OKI, ROGA, 3AC_GABUNGAN, DATA_*), sesuai arahan Ibu Stefani Sekar di mentoring MDP AM. Update 16 Des 2026: kolom NOV blok keuangan sheet DATA_SEPTIANI/DATA_OKI/DATA_ROGA dari <b>Report_IKT_Nasional_11-2026.xlsx</b> MONTHLY (IKT final MONTHLY 11-2026, proses 16-12-2026 09:14:18, JHK 30).</li>
         <li><b>3 AC gabungan = rata-rata sederhana</b> Septiani + Oki + Roga, <b>bukan nilai AM resmi HO</b> (nilai AM mencakup seluruh AC AM Andi Rusli).</li>
-        <li>Poin Jan–Sep &amp; Okt dari DASHBOARD YTD AREA PROJECT di Drive. November final belum terbit di Drive per 12 Des 2026 — poin Nov dari foto KESIMPULAN NILAI DASHBOARD AC PROJECT 1 Des 2026.</li>
-        <li>Data aktual keuangan: IKT project Jan–Okt (November IKT final belum ada), feebase final Jan–Nov (Okt–Nov ETRANS). Angka rupiah penuh. “–” berarti data tidak ada, bukan nol.</li>
-        <li>Periode sama dengan Dashboard SAPA/OPEX/Net Profit: <b>History Project Jan–Sep 2026</b> (terkunci), <b>After Project Okt–Nov 2026</b>. November sementara tidak dirata-rata ke After sampai final terbit.</li>
+        <li>Poin Jan–Sep &amp; Okt dari DASHBOARD YTD AREA PROJECT di Drive. Poin November final belum terbit — poin Nov tetap sementara dari foto KESIMPULAN NILAI DASHBOARD AC PROJECT 1 Des 2026 dan <b>tidak dihitung ulang dari IKT November</b>; IKT ini hanya melengkapi data keuangan di balik poin.</li>
+        <li>Data aktual keuangan: IKT project Jan–Nov final (scope Septiani 15 toko, Oki 16 toko, Roga 14 toko termasuk W101 tanpa W785 dark store; YTD Jan–Nov mengikuti rumus Excel), feebase final Jan–Nov (Okt–Nov ETRANS, tidak diubah). Angka rupiah penuh. “–” berarti data tidak ada, bukan nol.</li>
+        <li>Actual/target dashboard resmi per sub indikator Okt–Nov tetap “–” (yang ada hanya poin), termasuk AHO &amp; LPT yang “–” semua bulan.</li>
+        <li>Periode sama dengan Dashboard SAPA/OPEX/Net Profit: <b>History Project Jan–Sep 2026</b> (terkunci, tidak diubah), <b>After Project Okt–Nov 2026</b>. Poin November sementara tidak dirata-rata ke After sampai poin final terbit; YTD keuangan Jan–Nov sudah memakai IKT November final.</li>
         <li>SAPA toko project saja: Septiani W015/W042/W561, Oki W562, Roga W785 — bukan seluruh toko AC.</li>
       </ul>
     </div>
@@ -379,30 +389,68 @@ var SUBS=[
  ["Net Profit","Net Profit",10,{septiani:[10,5.56,6,0],oki:[10,1.11,2,10],roga:[10,2.22,3,10],gabungan:[10,2.96,3.67,6.67]}]
 ];
 
-/* Actuals YTD Jan–Okt (IKT) + feebase Jan–Nov + SAPA */
+/* Actuals: YTD Jan–Okt lama dipertahankan, ditambah IKT Nov final + YTD Jan–Nov (Excel DATA_* kolom N & Q) */
 var ACT={
- septiani:{stores:"W015 / W042 / W561",
+ septiani:{stores:"W015 / W042 / W561",scope:"15 toko",
   ns:[55859815151,54302552980],gm:10844461399,gmp:[19.46,19.37],
   np:[1760872007,1684616524],opex:[9522747725,9493168671],
   pegawai:5094271618,listrik:1186260770,
-  fee:[640464919,658144842],
+  nov:{ns:[5144189231,5113199730],gm:[979011748,966454385],gmp:[19.0314,18.9012],
+    np:[25499489,87651262],opex:[980920629,940373729],
+    labour:[479077714,493044343],listrik:[110438614,120778200]},
+  ytdNov:{ns:[61004004382,59415752710],gm:[11823473147,11469523537],gmp:[19.3699,19.2966],
+    np:[1786371496,1772267786],opex:[10503668354,10433542400],
+    labour:[5573349332,5443980678],listrik:[1296699384,1342732255]},
+  fee:[640464919,658144842],feeNov:[60200689,57638064],
   sapaNov:{otd:95.04,order:6431,late:319,komp:2},
   sapaYtd:{otd:84.44,order:68987,late:10944,komp:13}},
- oki:{stores:"W562",
+ oki:{stores:"W562",scope:"16 toko",
   ns:[45778933592,45278034695],gm:9336091691,gmp:[20.43,20.22],
   np:[-431015161,-188173381],opex:[10136390951,9999619046],
   pegawai:4881774985,listrik:1144163164,
-  fee:[533045313,553997532],
+  nov:{ns:[4394943509,4425632511],gm:[885171771,880030387],gmp:[20.1407,19.8849],
+    np:[-177885914,-97570379],opex:[1087180862,1033657208],
+    labour:[487566946,495020340],listrik:[118092616,116833200]},
+  ytdNov:{ns:[50173877101,49703667206],gm:[10221263462,10031587649],gmp:[20.3701,20.1856],
+    np:[-608901075,-285743760],opex:[11223571813,11033276254],
+    labour:[5369341931,5265741655],listrik:[1262255780,1273622967]},
+  fee:[533045313,553997532],feeNov:[49450472,49295272],
   sapaNov:{otd:98.52,order:1822,late:27,komp:0},
   sapaYtd:{otd:98.35,order:20475,late:336,komp:0}},
- roga:{stores:"W785",
+ roga:{stores:"W785",scope:"14 toko termasuk W101, tanpa W785",
   ns:[40140701156,39358700727],gm:8400462792,gmp:[20.96,20.78],
   np:[-387039668,-151581791],opex:[9415509483,9000185321],
   pegawai:4808036689,listrik:991755328,
-  fee:[543651617,579831630],
+  nov:{ns:[3743300119,3810183574],gm:[771820396,779465706],gmp:[20.6187,20.4574],
+    np:[-93081644,-53970130],opex:[933771689,893797699],
+    labour:[457305155,466682686],listrik:[94610989,103428000]},
+  ytdNov:{ns:[43884001275,43168884301],gm:[9172283188,8959693701],gmp:[20.9003,20.7574],
+    np:[-480121312,-205551921],opex:[10349281172,9893983020],
+    labour:[5265341844,5135317798],listrik:[1086366317,1151498400]},
+  fee:[543651617,579831630],feeNov:[46522814,48489312],
   sapaNov:{otd:91.07,order:12380,late:1105,komp:6},
   sapaYtd:{otd:75.82,order:102288,late:25724,komp:50}}
 };
+/* Gabungan keuangan = jumlah 3 AC (bukan rata-rata poin, bukan nilai AM resmi HO) */
+function sumPair(key,sub){
+  return [0,1].map(function(i){
+    return ["septiani","oki","roga"].reduce(function(t,id){return t+ACT[id][key][sub][i];},0);
+  });
+}
+ACT.gabungan={scope:"45 toko (15 + 16 + 14)",
+  nov:{},ytdNov:{},
+  fee:[ACT.septiani.fee[0]+ACT.oki.fee[0]+ACT.roga.fee[0],
+       ACT.septiani.fee[1]+ACT.oki.fee[1]+ACT.roga.fee[1]],
+  feeNov:[ACT.septiani.feeNov[0]+ACT.oki.feeNov[0]+ACT.roga.feeNov[0],
+          ACT.septiani.feeNov[1]+ACT.oki.feeNov[1]+ACT.roga.feeNov[1]]};
+["ns","gm","np","opex","labour","listrik"].forEach(function(k){
+  ACT.gabungan.nov[k]=sumPair("nov",k);
+  ACT.gabungan.ytdNov[k]=sumPair("ytdNov",k);
+});
+ACT.gabungan.nov.gmp=[ACT.gabungan.nov.gm[0]/ACT.gabungan.nov.ns[0]*100,
+                       ACT.gabungan.nov.gm[1]/ACT.gabungan.nov.ns[1]*100];
+ACT.gabungan.ytdNov.gmp=[ACT.gabungan.ytdNov.gm[0]/ACT.gabungan.ytdNov.ns[0]*100,
+                          ACT.gabungan.ytdNov.gm[1]/ACT.gabungan.ytdNov.ns[1]*100];
 
 var tabs=document.getElementById("tabs");
 tabs.innerHTML=ACS.map(function(a,i){
@@ -425,6 +473,27 @@ function actCard(t,v,neg,d,pill){
     +'<div class="v'+(neg?" neg":"")+'">'+v+'</div><div class="d">'+d+'</div>'+(pill||"")+'</article>';
 }
 
+function opexPill(act,tgt){
+  var acv=tgt/act*100;
+  return '<span class="ach '+(act<=tgt?"ok":"no")+'">ACV OPEX '+fmt(acv,2)+'%</span>';
+}
+function iktNovCard(name,scope,d){
+  var n=d.nov;
+  return '<article class="card act"><div class="t">'+name+' · '+scope+'</div>'
+    +'<div class="v">'+rp(n.ns[0])+'</div>'
+    +'<div class="d">Net Sales Nov · target <b>'+rp(n.ns[1])+'</b> · GAP <b>'+rp(n.ns[0]-n.ns[1])+'</b><br>'
+    +'Gross Margin <b>'+rp(n.gm[0])+'</b> ('+fmt(n.gmp[0],2)+'% vs target '+fmt(n.gmp[1],2)+'%)<br>'
+    +'Net Profit <b>'+rp(n.np[0])+'</b> · target <b>'+rp(n.np[1])+'</b> · GAP <b>'+rp(n.np[0]-n.np[1])+'</b><br>'
+    +'OPEX <b>'+rp(n.opex[0])+'</b> · target <b>'+rp(n.opex[1])+'</b> · selisih <b>'+rp(n.opex[0]-n.opex[1])+'</b><br>'
+    +'Labour <b>'+rp(n.labour[0])+'</b> · Listrik <b>'+rp(n.listrik[0])+'</b></div>'
+    +achPill(n.ns[0],n.ns[1])+' '+opexPill(n.opex[0],n.opex[1])+'</article>';
+}
+document.getElementById("iktNov").innerHTML=
+  iktNovCard("Septiani",ACT.septiani.scope,ACT.septiani)
+  +iktNovCard("Oki",ACT.oki.scope,ACT.oki)
+  +iktNovCard("Roga",ACT.roga.scope,ACT.roga)
+  +iktNovCard("3 AC Gabungan",ACT.gabungan.scope,ACT.gabungan);
+
 function renderDetail(id){
   var a=ACS.filter(function(x){return x.id===id;})[0];
   var html='<h3 style="margin:6px 0 4px;font-size:17px">'+a.name+' — poin per sub indikator</h3>'
@@ -444,33 +513,74 @@ function renderDetail(id){
   html+='</tbody></table></div>';
 
   if(id==="gabungan"){
-    html+='<p class="lede" style="margin-top:14px">Data aktual keuangan &amp; SAPA ditampilkan per AC — ketuk tab Septiani, Oki, atau Roga. '
-      +'Gabungan di sini hanya rata-rata poin, bukan nilai AM resmi HO.</p>';
+    var g=ACT.gabungan, gy=g.ytdNov;
+    html+='<h3 style="margin:22px 0 4px;font-size:17px">3 AC Gabungan — data aktual IKT</h3>'
+      +'<p class="lede">Keuangan gabungan = jumlah Septiani + Oki + Roga ('+g.scope+'), bukan rata-rata poin dan bukan nilai AM resmi HO. '
+      +'SAPA ditampilkan per AC — ketuk tab Septiani, Oki, atau Roga.</p>'
+      +'<div class="actuals">'
+      +actCard("Net Sales IKT · Nov 2026 final",rp(g.nov.ns[0]),false,
+          "Target <b>"+rp(g.nov.ns[1])+"</b> · GAP <b>"+rp(g.nov.ns[0]-g.nov.ns[1])+"</b><br>"
+          +"YTD Jan–Nov <b>"+rp(gy.ns[0])+"</b> · target <b>"+rp(gy.ns[1])+"</b> · GAP <b>"+rp(gy.ns[0]-gy.ns[1])+"</b>",
+          achPill(gy.ns[0],gy.ns[1]))
+      +actCard("Net Profit IKT · Nov 2026 final",rp(g.nov.np[0]),g.nov.np[0]<0,
+          "Target <b>"+rp(g.nov.np[1])+"</b> · GAP <b>"+rp(g.nov.np[0]-g.nov.np[1])+"</b><br>"
+          +"YTD Jan–Nov <b>"+rp(gy.np[0])+"</b> · target <b>"+rp(gy.np[1])+"</b> · GAP <b>"+rp(gy.np[0]-gy.np[1])+"</b>",
+          gy.np[0]>=gy.np[1]?'<span class="ach ok">YTD di atas target</span>':'<span class="ach no">YTD di bawah target</span>')
+      +actCard("Total OPEX IKT · Nov 2026 final",rp(g.nov.opex[0]),false,
+          "Target <b>"+rp(g.nov.opex[1])+"</b> · selisih <b>"+rp(g.nov.opex[0]-g.nov.opex[1])+"</b> (lebih kecil lebih baik)<br>"
+          +"YTD Jan–Nov <b>"+rp(gy.opex[0])+"</b> · target <b>"+rp(gy.opex[1])+"</b>",
+          opexPill(g.nov.opex[0],g.nov.opex[1]))
+      +actCard("Gross Margin IKT · YTD Jan–Nov",rp(gy.gm[0]),false,
+          "GM <b>"+fmt(gy.gmp[0],2)+"%</b> vs target <b>"+fmt(gy.gmp[1],2)+"%</b> (gabungan pooled)<br>"
+          +"November <b>"+rp(g.nov.gm[0])+"</b> ("+fmt(g.nov.gmp[0],2)+"% vs target "+fmt(g.nov.gmp[1],2)+"%)")
+      +actCard("Labour &amp; Listrik IKT · YTD Jan–Nov",rp(gy.labour[0]),false,
+          "Biaya pegawai (labour) YTD · target <b>"+rp(gy.labour[1])+"</b><br>"
+          +"Listrik YTD <b>"+rp(gy.listrik[0])+"</b> · target <b>"+rp(gy.listrik[1])+"</b><br>"
+          +"November: labour <b>"+rp(g.nov.labour[0])+"</b> · listrik <b>"+rp(g.nov.listrik[0])+"</b>")
+      +actCard("Feebase final · YTD Jan–Nov",rp(g.fee[0]),false,
+          "Target <b>"+rp(g.fee[1])+"</b> · GAP <b>"+rp(g.fee[0]-g.fee[1])+"</b><br>"
+          +"November <b>"+rp(g.feeNov[0])+"</b> · target <b>"+rp(g.feeNov[1])+"</b><br>Jan–Sep IKT, Okt–Nov ETRANS. Tidak diubah.",
+          achPill(g.fee[0],g.fee[1]))
+      +'</div>'
+      +'<p class="lede" style="margin-top:14px">Actual/target dashboard resmi per sub indikator Okt–Nov tetap “–”, termasuk AHO &amp; LPT “–”.</p>';
   }else{
     var d=ACT[id];
+    var y=d.ytdNov, n=d.nov;
     html+='<h3 style="margin:22px 0 4px;font-size:17px">'+a.name+' — data aktual penting</h3>'
-      +'<p class="lede">Keuangan IKT YTD Jan–Okt (History Jan–Sep + Oktober final, belum terpisah per periode di sumber), rupiah penuh. November IKT final belum ada; SAPA November final ditampilkan terpisah di bawah.</p>'
+      +'<p class="lede">Keuangan IKT YTD Jan–Nov final (History Jan–Sep terkunci + Oktober + November final, scope '+d.scope+'), rupiah penuh, mengikuti rumus YTD Excel. '
+      +'Angka November saja dan YTD Jan–Okt sebelumnya ditampilkan di tiap kartu sebagai pergerakan. Poin dashboard November tetap sementara. SAPA November final terpisah di bawah.</p>'
       +'<div class="actuals">'
-      +actCard("Net Sales · YTD Jan–Okt",rp(d.ns[0]),false,
-          "Target <b>"+rp(d.ns[1])+"</b> · GAP <b>"+rp(d.ns[0]-d.ns[1])+"</b>",achPill(d.ns[0],d.ns[1]))
-      +actCard("Gross Margin · YTD Jan–Okt",rp(d.gm),false,
-          "GM <b>"+fmt(d.gmp[0],2)+"%</b> vs target <b>"+fmt(d.gmp[1],2)+"%</b>")
-      +actCard("Net Profit IKT · YTD Jan–Okt",rp(d.np[0]),d.np[0]<0,
-          "Target <b>"+rp(d.np[1])+"</b> · GAP <b>"+rp(d.np[0]-d.np[1])+"</b>",
-          d.np[0]>=d.np[1]?'<span class="ach ok">Di atas target</span>':'<span class="ach no">Di bawah target</span>')
-      +actCard("Total OPEX IKT · YTD Jan–Okt",rp(d.opex[0]),false,
-          "Target <b>"+rp(d.opex[1])+"</b> · selisih <b>"+rp(d.opex[0]-d.opex[1])+"</b> (lebih kecil lebih baik)",
-          achPill(d.opex[0],d.opex[1],true))
-      +actCard("Biaya Pegawai &amp; Listrik · YTD Jan–Okt",rp(d.pegawai),false,
-          "Biaya pegawai (labour) IKT.<br>Listrik <b>"+rp(d.listrik)+"</b>")
+      +actCard("Net Sales IKT · YTD Jan–Nov",rp(y.ns[0]),false,
+          "Target <b>"+rp(y.ns[1])+"</b> · GAP <b>"+rp(y.ns[0]-y.ns[1])+"</b><br>"
+          +"November <b>"+rp(n.ns[0])+"</b> · target <b>"+rp(n.ns[1])+"</b> · GAP <b>"+rp(n.ns[0]-n.ns[1])+"</b><br>"
+          +"Pergerakan: YTD Jan–Okt "+rp(d.ns[0])+" → Jan–Nov "+rp(y.ns[0]),achPill(y.ns[0],y.ns[1]))
+      +actCard("Gross Margin IKT · YTD Jan–Nov",rp(y.gm[0]),false,
+          "GM <b>"+fmt(y.gmp[0],2)+"%</b> vs target <b>"+fmt(y.gmp[1],2)+"%</b> (rata-rata bulanan, rumus Excel)<br>"
+          +"November <b>"+rp(n.gm[0])+"</b> ("+fmt(n.gmp[0],2)+"% vs target "+fmt(n.gmp[1],2)+"%) · target GM "+rp(n.gm[1]))
+      +actCard("Net Profit IKT · YTD Jan–Nov",rp(y.np[0]),y.np[0]<0,
+          "Target <b>"+rp(y.np[1])+"</b> · GAP <b>"+rp(y.np[0]-y.np[1])+"</b><br>"
+          +"November <b>"+rp(n.np[0])+"</b> · target <b>"+rp(n.np[1])+"</b> · GAP <b>"+rp(n.np[0]-n.np[1])+"</b><br>"
+          +"Pergerakan: YTD Jan–Okt "+rp(d.np[0])+" → Jan–Nov "+rp(y.np[0]),
+          y.np[0]>=y.np[1]?'<span class="ach ok">YTD di atas target</span>':'<span class="ach no">YTD di bawah target</span>')
+      +actCard("Total OPEX IKT · YTD Jan–Nov",rp(y.opex[0]),false,
+          "Target <b>"+rp(y.opex[1])+"</b> · selisih <b>"+rp(y.opex[0]-y.opex[1])+"</b> (lebih kecil lebih baik)<br>"
+          +"November <b>"+rp(n.opex[0])+"</b> · target <b>"+rp(n.opex[1])+"</b> · selisih <b>"+rp(n.opex[0]-n.opex[1])+"</b><br>"
+          +"Pergerakan: YTD Jan–Okt "+rp(d.opex[0])+" → Jan–Nov "+rp(y.opex[0]),
+          opexPill(n.opex[0],n.opex[1]))
+      +actCard("Biaya Pegawai &amp; Listrik IKT · YTD Jan–Nov",rp(y.labour[0]),false,
+          "Biaya pegawai (labour) YTD · target <b>"+rp(y.labour[1])+"</b><br>"
+          +"Listrik YTD <b>"+rp(y.listrik[0])+"</b> · target <b>"+rp(y.listrik[1])+"</b><br>"
+          +"November: labour <b>"+rp(n.labour[0])+"</b> · listrik <b>"+rp(n.listrik[0])+"</b>")
       +actCard("Feebase final · YTD Jan–Nov",rp(d.fee[0]),false,
-          "Target <b>"+rp(d.fee[1])+"</b> · GAP <b>"+rp(d.fee[0]-d.fee[1])+"</b><br>Jan–Sep IKT, Okt–Nov ETRANS.",
+          "Target <b>"+rp(d.fee[1])+"</b> · GAP <b>"+rp(d.fee[0]-d.fee[1])+"</b><br>"
+          +"November <b>"+rp(d.feeNov[0])+"</b> · target <b>"+rp(d.feeNov[1])+"</b><br>Jan–Sep IKT, Okt–Nov ETRANS. Tidak diubah.",
           achPill(d.fee[0],d.fee[1]))
       +actCard("SAPA November · toko "+d.stores,fmt(d.sapaNov.otd,2)+"% OTD",false,
           "Order <b>"+fmt(d.sapaNov.order)+"</b> · late <b>"+fmt(d.sapaNov.late)+"</b> · komplain Opr <b>"+fmt(d.sapaNov.komp)+"</b> kasus")
       +actCard("SAPA YTD Jan–Nov · toko "+d.stores,fmt(d.sapaYtd.otd,2)+"% OTD",false,
           "Order <b>"+fmt(d.sapaYtd.order)+"</b> · late <b>"+fmt(d.sapaYtd.late)+"</b> · komplain Opr <b>"+fmt(d.sapaYtd.komp)+"</b> kasus")
-      +'</div>';
+      +'</div>'
+      +'<p class="lede" style="margin-top:14px">Actual/target dashboard resmi per sub indikator Okt–Nov tetap “–” (yang ada hanya poin), termasuk AHO &amp; LPT “–” semua bulan.</p>';
   }
   document.getElementById("detail").innerHTML=html;
 }
